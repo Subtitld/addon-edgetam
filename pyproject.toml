@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitld-addon-edgetam"
+version = "26.12.1"
+description = "Subtitld add-on: follow a person, a face or a thing through the video by its outline (EdgeTAM), so a subtitle moves with it"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Subtitld" }]
+requires-python = ">=3.10"
+
+# ONNX Runtime runs EdgeTAM's four graphs; numpy holds the frames and the memory.
+dependencies = [
+    "numpy>=1.26,<3",
+    "onnxruntime>=1.17",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.10"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+edgetam-addon = "edgetam_addon.__main__:main"
+
+[tool.setuptools]
+packages = ["edgetam_addon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

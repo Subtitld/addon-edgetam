@@ -1,0 +1,38 @@
+{
+  "manifest_version": 1,
+  "id": "edgetam",
+  "version": "26.12.1",
+  "display_name": "EdgeTAM (accurate motion tracking)",
+  "summary": "Makes a subtitle follow a person, a face, an animal or a thing in the picture, by its outline: draw a box around it on the preview and its margins are keyed to move with it. EdgeTAM, a small Segment Anything 2, on ONNX Runtime on the CPU: about a second a frame, and it stays on what it was shown through turns, crowds and things passing in front.",
+  "author": "Subtitld",
+  "homepage": "https://github.com/Subtitld/addon-edgetam",
+  "license": "GPL-3.0-or-later",
+  "executable": "bin/edgetam-addon",
+  "protocol": 1,
+  "startup_timeout_sec": 30,
+  "min_subtitld": "27.01",
+  "platforms": [
+    "linux",
+    "macos",
+    "windows",
+    "haiku"
+  ],
+  "haiku_packages": [
+    "python3.14",
+    "numpy_python3.14",
+    "onnxruntime_python3.14"
+  ],
+  "tasks": [
+    "video.track"
+  ],
+  "trackers": [
+    {
+      "id": "edgetam",
+      "name": "People and things, accurate",
+      "kind": "object",
+      "speed": "slow",
+      "frames": "rgb"
+    }
+  ],
+  "compute": "cpu"
+}
